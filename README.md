@@ -9,6 +9,20 @@ You:     How many remote days are allowed per week?
 Claude:  Up to 3 days per week, outside the trial period (conges.md#L12-L14).
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> C[Claude Code or Claude Desktop]
+    C <-->|MCP over stdio| S[doc-search-mcp]
+    S --> T1[search_docs]
+    S --> T2[read_document]
+    S --> T3[list_documents]
+    T1 --> I[(BM25 index<br/>heading-aware chunks<br/>with line numbers)]
+    T2 --> F[Docs folder]
+    I -.rebuilt when files change.-> F
+```
+
 ## Why
 
 Most "chat with your docs" demos stop at a vector store and a prompt. In production, three things matter more:
